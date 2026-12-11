@@ -50,6 +50,13 @@
     text-decoration:none;font-weight:600;background:linear-gradient(135deg,var(--accent),var(--accent2))}
   .dl:active{opacity:.85}
   .empty{text-align:center;color:var(--muted);padding:64px 20px;font-size:1rem}
+  .section{font-size:1.2rem;margin:8px 0 16px}
+  .posts{display:flex;flex-direction:column;gap:14px;margin-bottom:36px}
+  .post{display:block;background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:20px 22px;box-shadow:var(--shadow);text-decoration:none;color:var(--text)}
+  .post h2{font-size:1.12rem;line-height:1.4;margin-bottom:6px}
+  .post p{color:var(--muted);font-size:.92rem}
+  .post .meta{margin-top:8px}
   footer{text-align:center;color:var(--muted);font-size:.85rem;padding:28px 16px 40px}
   footer a{color:var(--accent);text-decoration:none}
 </style>
@@ -60,7 +67,10 @@
   <p>分享应用与文件 · 点击即可下载</p>
 </header>
 <div class="wrap">
-  <div class="toolbar">
+  <h2 class="section">最新文章</h2>
+  <div class="posts" id="posts"></div>
+  <h2 class="section">应用下载</h2>
+  <div class="toolbar" style="margin-top:0">
     <input class="search" id="search" type="search" placeholder="搜索应用名称…">
   </div>
   <div class="cats" id="cats"></div>
@@ -107,6 +117,18 @@
         <a class="dl" href="files/${encodeURIComponent(a.file)}" download>下载 ${esc(a.file.split('.').pop().toUpperCase())}</a>
       </article>`).join('');
   }
+
+  fetch('posts.json')
+    .then(r => r.json())
+    .then(posts => {
+      document.getElementById('posts').innerHTML = (posts||[]).map(p => `
+        <a class="post" href="${esc(p.url)}">
+          <h2>${esc(p.title)}</h2>
+          ${p.summary?`<p>${esc(p.summary)}</p>`:''}
+          <div class="meta">${[p.date, p.category].filter(Boolean).map(esc).join(' · ')}</div>
+        </a>`).join('') || '<div class="empty">暂时还没有文章。</div>';
+    })
+    .catch(() => {});
 
   searchEl.addEventListener('input', render);
   fetch('apps.json')

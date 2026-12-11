@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iOS无需电脑和证书下载三方软件 · 野·人的博客</title>
+<meta name="description" content="全程在一台 iPhone 上完成配对、签名、安装和续签：不需要电脑，也不需要付费开发者证书。">
+<style>
+  :root{--bg:#f6f7fb;--card:#fff;--text:#1a1d26;--muted:#6b7280;--accent:#2563eb;--accent2:#7c3aed;--border:#e5e7eb;--code:#0f172a}
+  @media (prefers-color-scheme: dark){:root{--bg:#0f1117;--card:#1a1d27;--text:#e8eaf0;--muted:#9aa1b1;--accent:#5b8cff;--accent2:#a78bfa;--border:#2a2e3d;--code:#0a0c12}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+  header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:28px 20px}
+  header a{color:#fff;text-decoration:none;font-weight:600}
+  .wrap{max-width:780px;margin:0 auto;padding:28px 16px 64px}
+  article{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:32px 26px}
+  h1{font-size:1.7rem;line-height:1.4;margin-bottom:10px}
+  .meta{color:var(--muted);font-size:.88rem;margin-bottom:24px}
+  h2{font-size:1.25rem;margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--border)}
+  h3{font-size:1.05rem;margin:22px 0 6px}
+  p{margin:8px 0}
+  ol,ul{margin:8px 0 8px 1.4em}
+  li{margin:6px 0}
+  .app{margin:16px 0}
+  .app b{font-size:1.02rem}
+  .note{background:var(--bg);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0}
+  .codewrap{position:relative;margin:14px 0}
+  pre{background:var(--code);color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto;font-size:.9rem}
+  .copy{position:absolute;top:8px;right:8px;border:0;border-radius:8px;padding:5px 12px;cursor:pointer;background:var(--accent);color:#fff;font-size:.8rem}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px}
+  footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<header><a href="../">← 野·人的博客</a></header>
+<div class="wrap">
+<article>
+  <h1>iOS无需电脑和证书下载三方软件</h1>
+  <div class="meta">发布于 2026-12-11 · 教程</div>
+
+  <h2>一、需要准备的五个软件</h2>
+
+  <div class="app"><b>1. LocalDevVPN</b>
+    <p>回环 VPN，不转发流量，只虚拟出本机网卡，模拟「电脑 USB 连着手机」，是配对和续签的核心。</p></div>
+
+  <div class="app"><b>2. a-Shell mini</b>
+    <p>手机上的终端，用来粘贴安装命令、跑 siboot 脚本。</p></div>
+
+  <div class="app"><b>3. SideInstaller</b>
+    <p>本机配对、Apple ID 认证、签名并安装 SideStore。</p></div>
+
+  <div class="app"><b>4. LiveContainer</b>
+    <p>容器启动器，App 装在容器里运行，不受免费账号 3 个 App 的限制，可无限制安装。</p></div>
+
+  <div class="app"><b>5. TrollStore</b>
+    <p>如果打开 LiveContainer 闪退，可以安装这个替代。</p></div>
+
+  <p>另外还需要：连接 Wi-Fi、开启开发者模式、一个开了双重认证的 Apple ID。</p>
+
+  <h2>二、安装步骤</h2>
+
+  <h3>第 1 步：下载两个 App Store 应用</h3>
+  <p>装好 LocalDevVPN 和 a-Shell mini。先打开 LocalDevVPN，点连接，全程保持开启。</p>
+
+  <h3>第 2 步：在 a-Shell mini 里粘贴安装命令</h3>
+  <p>打开 a-Shell mini，复制下方指令粘贴，回车执行：</p>
+  <div class="codewrap">
+    <pre id="cmd">curl -fsSL https://side.ffoo.top/install.sh | sh</pre>
+    <button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent).then(()=>{this.textContent='已复制';setTimeout(()=>this.textContent='复制',1500)})">复制</button>
+  </div>
+  <p>执行后会自动弹出 siboot 页面，上面有 Install（安装）和 Pair with SideInstaller（配对）两个按钮，并提示前往 设置 → 隐私与安全性 点击 Pair with siboot。</p>
+
+  <h3>第 3 步：开启开发者模式并完成配对</h3>
+  <p>按提示进入 设置 → 隐私与安全性 → 开发者模式；点 siboot 里的 Pair with siboot，输入锁屏密码，屏幕出现 6 位数配对码后填入。看到配对成功即可。</p>
+
+  <h3>第 4 步：登录 Apple 账号</h3>
+  <p>按提示登录你的 Apple ID，一路点允许，然后输入收到的 6 位数验证码完成验证。</p>
+
+  <h3>第 5 步：安装 SideInstaller</h3>
+  <p>装好后打开 SideInstaller → 安装 SideInstaller.ipa → 点自定义 / 导入这个包 → 允许 → 等待装完。</p>
+
+  <h3>第 6 步：再装 LiveContainer</h3>
+  <p>返回桌面打开刚装好的 SideInstaller，点 IPA包 然后导入 LiveContainer.ipa → 允许 → 等待装完。</p>
+
+  <h3>第 7 步：从 SideInstaller 导出证书</h3>
+  <p>打开 SideInstaller → 底部 工具 → 证书 → 导出，导出时设置一个「导出密码」（随便填，如 1），把证书文件保存下来。</p>
+
+  <h3>第 8 步：LiveContainer 导入证书，开始装 App</h3>
+  <p>打开 LiveContainer，先进入设置导入证书（导入刚才导出的证书）——必须先导入证书才能安装软件。之后点左上角 + 导入任意 IPA，点 启动 即可运行。</p>
+  <p>普通签名最多装 3 个应用，而 LiveContainer 是容器启动，可以无限制安装。</p>
+
+  <h2>三、注意事项</h2>
+  <ul>
+    <li><b>安全：</b>别在来源不明的 IPA 或网页里输入 Apple ID 密码。</li>
+    <li><b>兼容性：</b>不是所有 App 都能在容器里正常运行，部分依赖特殊权限的会出问题。</li>
+  </ul>
+
+  <div class="note">
+    <p>全程在一台 iPhone 上完成配对、签名、安装和续签：不需要电脑，也不需要付费开发者证书。核心是 SideInstaller（端侧自签工具）+ LiveContainer（容器启动器，App 装在容器里运行，可无限制安装）。</p>
+    <p>前提：iOS / iPadOS 27 及以上。WIFI环境。iOS 27 以下不支持纯端侧自配对，仍需电脑生成一次配对文件。</p>
+  </div>
+</article>
+</div>
+<footer>© 2026 野·人 · <a href="../">返回首页</a></footer>
+</body>
+</html>
