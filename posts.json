@@ -1,1 +1,23 @@
-[{"title": "如何使用 LiveContainer 运行 IPA 文件", "summary": "下载 IPA 后通过共享或 LiveContainer 内导入两种方法安装运行，并以玻璃助手为例说明开启液态玻璃的步骤。", "category": "教程", "date": "2026-12-11", "url": "posts/livecontainer-run-ipa.html"}, {"category": "教程", "date": "2026-12-11", "summary": "全程在一台 iPhone 上完成配对、签名、安装和续签：不需要电脑，也不需要付费开发者证书。SideInstaller + LiveContainer，可无限制安装。", "title": "iOS无需电脑和证书下载三方软件", "url": "posts/ios-no-computer-sideload.html"}]
+[
+  {
+    "title": "LocalDevVPN下架后，用Clash代替回环",
+    "summary": "LocalDevVPN下架后，用Clash的TUN回环功能开启10.7.0.1回环，代替LocalDevVPN完成免电脑配对与续签，附视频演示。",
+    "category": "教程",
+    "date": "2026-12-12",
+    "url": "posts/clash-loopback.html"
+  },
+  {
+    "title": "如何使用 LiveContainer 运行 IPA 文件",
+    "summary": "下载 IPA 后通过共享或 LiveContainer 内导入两种方法安装运行，并以玻璃助手为例说明开启液态玻璃的步骤。",
+    "category": "教程",
+    "date": "2026-12-11",
+    "url": "posts/livecontainer-run-ipa.html"
+  },
+  {
+    "category": "教程",
+    "date": "2026-12-11",
+    "summary": "全程在一台 iPhone 上完成配对、签名、安装和续签：不需要电脑，也不需要付费开发者证书。SideInstaller + LiveContainer，可无限制安装。",
+    "title": "iOS无需电脑和证书下载三方软件",
+    "url": "posts/ios-no-computer-sideload.html"
+  }
+]

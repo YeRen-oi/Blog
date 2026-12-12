@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LocalDevVPN下架后，用Clash代替回环 · 野·人的博客</title>
+<meta name="description" content="LocalDevVPN下架后，用Clash的TUN回环功能开启10.7.0.1回环，代替LocalDevVPN完成免电脑配对与续签。">
+<style>
+  :root{--bg:#f6f7fb;--card:#fff;--text:#1a1d26;--muted:#6b7280;--accent:#2563eb;--accent2:#7c3aed;--border:#e5e7eb;--code:#0f172a}
+  @media (prefers-color-scheme: dark){:root{--bg:#0f1117;--card:#1a1d27;--text:#e8eaf0;--muted:#9aa1b1;--accent:#5b8cff;--accent2:#a78bfa;--border:#2a2e3d;--code:#0a0c12}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+  header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:28px 20px}
+  header a{color:#fff;text-decoration:none;font-weight:600}
+  .wrap{max-width:780px;margin:0 auto;padding:28px 16px 64px}
+  article{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:32px 26px}
+  h1{font-size:1.7rem;line-height:1.4;margin-bottom:10px}
+  .meta{color:var(--muted);font-size:.88rem;margin-bottom:24px}
+  h2{font-size:1.25rem;margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--border)}
+  h3{font-size:1.05rem;margin:22px 0 6px}
+  p{margin:8px 0}
+  ol,ul{margin:8px 0 8px 1.4em}
+  li{margin:6px 0}
+  .app{margin:16px 0}
+  .app b{font-size:1.02rem}
+  .note{background:var(--bg);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0}
+  .codewrap{position:relative;margin:14px 0}
+  pre{background:var(--code);color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto;font-size:.9rem}
+  .copy{position:absolute;top:8px;right:8px;border:0;border-radius:8px;padding:5px 12px;cursor:pointer;background:var(--accent);color:#fff;font-size:.8rem}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px}
+  footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<header><a href="../">← 野·人的博客</a></header>
+<div class="wrap">
+<article>
+  <h1>LocalDevVPN下架后，用Clash代替回环</h1>
+  <div class="meta">发布于 2026-12-12 · 教程</div>
+
+  <p>LocalDevVPN 已经从 App Store 下架，没下载到的朋友不用慌：Clash 官方 App 自带 TUN 回环功能，开启 10.7.0.1 本机回环后，效果和 LocalDevVPN 一样，可以继续免电脑配对、安装和续签。已经装了 LocalDevVPN 的可以继续用原来的，不用换。</p>
+
+  <h2>准备</h2>
+  <ul>
+    <li>iPhone / iPad，Clash 1.0.14 或以上版本</li>
+    <li>SideStore 或 LiveContainer（还没装的先看博客第一篇教程）</li>
+    <li>使用回环时要连接 Wi-Fi</li>
+  </ul>
+
+  <h2>第 1 步：下载 Clash</h2>
+  <p>App Store 链接：<a href="https://apps.apple.com/app/id6794257189">https://apps.apple.com/app/id6794257189</a></p>
+  <div class="note"><p>需要外区 Apple ID 才能下载，国区 App Store 搜不到，请用外区账号登录后下载。</p></div>
+
+  <h2>第 2 步：导入回环配置（二选一）</h2>
+  <h3>方法一：导入假节点配置（没有机场配置的用这个）</h3>
+  <p>把下面这个配置文件导入 Clash，当作一个新配置：</p>
+  <div class="codewrap"><pre id="cmd1">https://ffoo.top/ffoo.top-clash-loopback.yaml</pre><button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('cmd1').textContent).then(()=>{this.textContent='已复制';setTimeout(()=>this.textContent='复制',1500)})">复制</button></div>
+  <p>这个配置里没有任何真实节点，所有流量全部直连，只用来开启回环，不影响正常上网。导入后切换到它，点启动。</p>
+
+  <h3>方法二：挂覆写脚本（已有机场配置的用这个）</h3>
+  <p>已经有自己配置的，不用换配置，挂一个覆写脚本即可：</p>
+  <div class="codewrap"><pre id="cmd2">https://ffoo.top/ffoo.top-clash-loopback.js</pre><button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('cmd2').textContent).then(()=>{this.textContent='已复制';setTimeout(()=>this.textContent='复制',1500)})">复制</button></div>
+  <p>打开覆写库 → 导入这个 JS 文件（或新建脚本粘贴里面的代码）→ 挂到你的配置上 → 断开重连。</p>
+
+  <h2>第 3 步：关键设置（别漏）</h2>
+  <ul>
+    <li>更多 → 连接行为 → VPN → <b>关掉「包括所有网络」</b>。开着它，本机服务的 TCP 连不上，回环就不通。</li>
+    <li>代理分组选 <b>DIRECT</b>。假节点只是占位，不要选它。</li>
+  </ul>
+
+  <h2>第 4 步：验证回环是否通了</h2>
+  <p>回到 SideStore / LiveContainer，点「重新检查」或重新安装。能正常安装，就说明回环已经通了，之后按第一篇教程的步骤继续即可。</p>
+
+  <h2>视频演示</h2>
+  <p>完整操作可以看这个视频（约 71 秒，演示了从 a-Shell 执行命令、导入覆写脚本到安装 SideInstaller 的全过程）：</p>
+  <video controls preload="metadata" playsinline style="width:100%;max-width:400px;display:block;margin:1em auto;border-radius:12px" src="https://blog.ffoo.top/ffoo.top-clash-loopback-tutorial.mp4"></video>
+
+  <div class="note"><p>参考来源：反反的博客《用 Clash 开启 10.7.0.1 回环，SideStore / LiveContainer 免电脑续签》<a href="https://blog.ffoo.top/posts/12/">https://blog.ffoo.top/posts/12/</a>，配置文件与视频均来自该站。</p></div>
+  <div class="note"><p><b>系列教程：</b>上一篇 → <a href="ios-no-computer-sideload.html">iOS无需电脑和证书下载三方软件</a>；下一篇 → <a href="livecontainer-run-ipa.html">如何使用 LiveContainer 运行 IPA 文件</a></p></div>
+</article>
+</div>
+<footer>© 2026 野·人 · <a href="../">返回首页</a></footer>
+</body>
+</html>
