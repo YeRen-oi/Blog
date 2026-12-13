@@ -14,7 +14,7 @@
   },
   {
     "category": "工具",
-    "description": "虚拟定位（开发者模拟路线）：需 iOS 27+，使用前要先开启本机回环 VPN（LocalDevVPN 或 WireGuard 回环配置）并完成配对，见博客第一篇教程。",
+    "description": "虚拟定位（开发者模拟路线）：需 iOS 27+，使用前要先开启本机回环并完成配对。已装 LocalDevVPN 的可继续用；没装的看博客第二篇教程，用 Clash 代替回环。",
     "file": "wloc_1.3.ipa",
     "name": "wloc",
     "size": "2.2 MB",
