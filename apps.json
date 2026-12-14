@@ -64,5 +64,32 @@
     ],
     "updated": "2026-12-11",
     "version": "1.0.6"
+  },
+  {
+    "category": "工具",
+    "description": "iOS 系统自定义工具：可换钱包卡面、应用图标和角标，改状态栏运营商/信号/时钟等显示，还有系统小开关与控制中心小组件。支持 iOS 16.0–27.3 RC，无需配对文件；改系统设置前建议先备份。",
+    "file": "Facet_0.2.0.ipa",
+    "name": "Facet",
+    "size": "1.5 MB",
+    "tags": [
+      "系统自定义",
+      "状态栏",
+      "美化"
+    ],
+    "updated": "2026-12-14",
+    "version": "0.2.0"
+  },
+  {
+    "category": "工具",
+    "description": "精品资源分享，懂得都懂。未签名 IPA，需用自己的证书或 SideStore / AltStore / LiveContainer 等工具签名安装。需 iOS 16+。",
+    "file": "One_1.7.2.ipa",
+    "name": "One",
+    "size": "1.7 MB",
+    "tags": [
+      "精品资源",
+      "懂得都懂"
+    ],
+    "updated": "2026-12-14",
+    "version": "1.7.2"
   }
 ]
